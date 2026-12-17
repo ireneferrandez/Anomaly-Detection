@@ -1,0 +1,9 @@
+LICENSE
+README.md
+pyproject.toml
+src/mvtec_anomaly_detection.egg-info/PKG-INFO
+src/mvtec_anomaly_detection.egg-info/SOURCES.txt
+src/mvtec_anomaly_detection.egg-info/dependency_links.txt
+src/mvtec_anomaly_detection.egg-info/requires.txt
+src/mvtec_anomaly_detection.egg-info/top_level.txt
+tests/test_metrics.py

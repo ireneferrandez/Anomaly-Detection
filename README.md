@@ -1,31 +1,26 @@
-# MVTec AD Anomaly Detection
+# Detección de defectos industriales en MVTec AD
 
-Data loading pipeline, visual inspection utilities, and evaluation metrics (Image-level and Pixel-level AUROC) for the MVTec Anomaly Detection dataset.
+Comparativa entre un enfoque supervisado tradicional (**ResNet** con *transfer learning*) y un enfoque basado en modelos fundacionales sin entrenamiento sobre defectos (**DINOv2 + PatchCore**) sobre el dataset **MVTec AD** (primera iteración con la categoría `bottle`).
 
-## Project Structure
+La idea central es contrastar dos filosofías en inspección visual industrial: aprender qué es un defecto a partir de ejemplos etiquetados frente a modelar únicamente la distribución de piezas en buen estado (`good`) para detectar y localizar anomalías —incluidos defectos no vistos durante el entrenamiento— mediante puntuaciones de imagen y mapas de anomalía (*image AUROC* y *pixel AUROC*).
 
-```text
-Anomaly-Detection/
-├── src/
-│   ├── __init__.py
-│   ├── dataset.py      # Dataset download and PyTorch Dataset class
-│   ├── metrics.py      # Image-level and pixel-level AUROC computation
-│   └── visualize.py    # Sample grid generation per category
-├── main.py             # Entry point for dataset verification and inspection
-├── requirements.txt
-└── .gitignore
-```
+## Estructura del repositorio (rama `alopalm-dev1`)
 
-## Setup & Usage
+- `src/`: módulos reutilizables del paquete:
+  - `dataset.py`: descarga/carga del dataset MVTec AD y clase `Dataset` de PyTorch.
+  - `metrics.py`: cálculo de *image AUROC* y *pixel AUROC*.
+  - `visualize.py`: generación de rejillas de muestras y máscaras por categoría.
+  - `splits.py`: generación de particiones estratificadas sin fuga de datos (*data leakage*) para comparar ResNet y PatchCore sobre un conjunto de test común.
+- `scripts/`: puntos de entrada ejecutables por CLI (por ejemplo, `make_splits.py` y futuros scripts de entrenamiento/evaluación).
+- `notebooks/`: exploración visual, comprobaciones y análisis comparativo de resultados.
+- `tests/`: pruebas unitarias y de cordura para métricas y particiones.
+- `main.py`: punto de entrada para verificación e inspección inicial del dataset.
+- `pyproject.toml`: configuración del proyecto, dependencias, herramientas (`ruff`, `pytest`) y gestión con `uv`.
+- `.gitignore`: exclusión de entornos virtuales, cachés, datos, CSVs generados, pesos y salidas locales.
 
-1. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
+## Entorno y uso con `uv`
 
-2. Run the data verification and visual inspection pipeline:
-```bash
-python main.py
-```
+1. Instala dependencias y herramientas de desarrollo:
 
-Generated sample grids will be saved under the `outputs/` directory.
+   ```powershell
+   uv sync --extra dev
